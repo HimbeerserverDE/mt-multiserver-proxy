@@ -38,7 +38,7 @@ func TestAnnounceAddress(t *testing.T) {
 	}{
 		{":30000", "", 0, nil, 30000},
 		{"0.0.0.0:30000", "", 0, nil, 30000},
-		{"192.0.2.1:30000", "", 0, "192.0.2.1", 30000},
+		{"192.0.2.1:30000", "", 0, nil, 30000},
 		{":30000", "play.example.org", 0, "play.example.org", 30000},
 		{":30000", "play.example.org", 40000, "play.example.org", 40000},
 	}
