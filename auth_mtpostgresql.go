@@ -13,7 +13,7 @@ import (
 )
 
 // A handle to a PostgreSQL authentication database.
-// The upstream Minetest schema is used.
+// The upstream Luanti schema is used.
 //
 // Table info:
 //
@@ -144,13 +144,13 @@ func (a *AuthMTPostgreSQL) SetPasswd(name string, salt, verifier []byte) error {
 }
 
 // LastSrv always returns an error
-// since the Minetest database schema cannot store this information.
+// since the Luanti database schema cannot store this information.
 func (a *AuthMTPostgreSQL) LastSrv(_ string) (string, error) {
 	return "", ErrLastSrvNotSupported
 }
 
 // SetLastSrv is a no-op
-// since the Minetest database schema cannot store this information.
+// since the Luanti database schema cannot store this information.
 func (a *AuthMTPostgreSQL) SetLastSrv(_, _ string) error {
 	return nil
 }

@@ -24,7 +24,7 @@ Permissions are set in the config and cannot be modified by the proxy directly.
 If necessary a plugin can directly access the configuration file, modify it
 and perform a reload. This is not recommended, but the most likely use case
 is a rank system which would reasonably have to be synchronized with the actual
-Minetest servers as well, requiring a custom architecture anyway.
+Luanti servers as well, requiring a custom architecture anyway.
 That architecture can then replace proxy permissions in the places
 the rank system is needed in. One example would be exclusive servers:
 There could be a chat command to switch to them. This command would need to be

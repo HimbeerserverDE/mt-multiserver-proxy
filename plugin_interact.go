@@ -6,7 +6,8 @@ import (
 	"github.com/HimbeerserverDE/mt"
 )
 
-// A InteractionHandler holds information on how to handle a Minetest Interaction.
+// A InteractionHandler holds information on how to handle a certain
+// type of Interaction.
 type InteractionHandler struct {
 	Type    Interaction
 	Handler func(*ClientConn, *mt.ToSrvInteract) bool

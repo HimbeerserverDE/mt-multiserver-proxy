@@ -1,16 +1,16 @@
 # mt-multiserver-proxy
 
 mt-multiserver-proxy is a reverse proxy designed for linking
-multiple Minetest servers together. It is the successor to multiserver.
+multiple Luanti servers together. It is the successor to multiserver.
 
 ## mt
 
 This project was made possible by
 [anon55555's mt module](https://github.com/anon55555/mt).
 
-## Supported Minetest versions
+## Supported Luanti versions
 
-**Each commit only supports a single Minetest minor version.**
+**Each commit only supports a single Luanti minor version.**
 
 This is because each minor version breaks compatibility with its predecessors.
 Patch versions should be safe. Example:
@@ -20,7 +20,7 @@ but is highly likely to break when used with 5.6.0.
 **All internal servers should have strict version checking enabled.
 Otherwise version mismatches may remain undetected.**
 
-Compatibility breaks because upstream Minetest
+Compatibility breaks because upstream Luanti
 doesn't take the protocol version into account when sending packets
 and instead expects the receiver to ignore any new fields it doesn't recognize.
 This causes a *trailing data* error on the proxy
@@ -28,15 +28,15 @@ that prevents the packet from being parsed and processed.
 
 ### Proxy updates
 
-Only the currently supported Minetest version will get proxy updates,
-i.e. features and bug fixes won't be backported to earlier Minetest versions.
+Only the currently supported Luanti version will get proxy updates,
+i.e. features and bug fixes won't be backported to earlier Luanti versions.
 If you need this you can manually merge the commits yourself.
 
-### Commit hashes for Minetest releases
+### Commit hashes for Luanti releases
 
-The latest `main` usually supports the latest Minetest release
-unless it isn't supported yet. The following list contains the commit hashes
-for all versions that were ever supported:
+The latest `main` usually supports the latest Luanti release. The
+following list contains the commit hashes for all versions that were
+ever supported:
 
 * Minetest 5.3: [18e7ba7977d1a94880ca6f0bc6d70dab0dc696e2](https://github.com/HimbeerserverDE/mt-multiserver-proxy/commit/18e7ba7977d1a94880ca6f0bc6d70dab0dc696e2), chat command plugin: unknown
 * Minetest 5.4: [4c90fdd8d212a1c94a7e9ffad587ef610dcc243b](https://github.com/HimbeerserverDE/mt-multiserver-proxy/commit/4c90fdd8d212a1c94a7e9ffad587ef610dcc243b), chat command plugin: [bae3cf2cf232a90203677464d83bbffc50be77b1](https://github.com/HimbeerserverDE/mt-multiserver-chatcommands/commit/bae3cf2cf232a90203677464d83bbffc50be77b1)
@@ -64,7 +64,7 @@ important to downgrade the plugin to that version if you want it to work with
 an old proxy version without automatic plugin building and version management
 or if it doesn't compile against old proxy versions anymore.
 
-### Minetest development builds
+### Luanti development builds
 
 Development builds aren't supported at all
 because it would be a monumental maintenance effort.
@@ -150,7 +150,7 @@ and must not be reachable from the internet!**
 
 ## Authentication database migration
 
-It is possible to import existing Minetest authentication databases.
+It is possible to import existing Luanti authentication databases.
 See [doc/auth_backends.md](https://github.com/HimbeerserverDE/mt-multiserver-proxy/blob/main/doc/auth_backends.md)
 for details.
 

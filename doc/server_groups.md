@@ -14,7 +14,7 @@ the regular server is preferred, rendering the group inaccessible.
 
 Server groups provide a simple builtin load balancing solution.
 The default server may be a server group, distributing the load
-over multiple Minetest lobby servers.
+over multiple Luanti lobby servers.
 
 Server groups are also available to plugins, making it possible to use them
 for custom features such as requiring special permissions to access a certain

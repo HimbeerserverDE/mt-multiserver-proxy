@@ -13,7 +13,7 @@ import (
 )
 
 // A handle to a SQLite3 authentication database.
-// The upstream Minetest schema is used.
+// The upstream Luanti schema is used.
 //
 // Table info:
 //
@@ -90,13 +90,13 @@ func (a *AuthMTSQLite3) SetPasswd(name string, salt, verifier []byte) error {
 }
 
 // LastSrv always returns an error
-// since the Minetest database schema cannot store this information.
+// since the Luanti database schema cannot store this information.
 func (a *AuthMTSQLite3) LastSrv(_ string) (string, error) {
 	return "", ErrLastSrvNotSupported
 }
 
 // SetLastSrv is a no-op
-// since the Minetest database schema cannot store this information.
+// since the Luanti database schema cannot store this information.
 func (a *AuthMTSQLite3) SetLastSrv(_, _ string) error {
 	return nil
 }

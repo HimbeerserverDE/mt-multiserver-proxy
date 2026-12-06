@@ -22,7 +22,7 @@ There are reasons to use them:
 ### Reducing RAM and disk usage
 
 The client has to store all media it receives in memory and in its cache.
-Minetest doesn't do this very efficiently: Identical files with different
+Luanti doesn't do this very efficiently: Identical files with different
 names will not share memory, a copy will be made. Even if they did share
 memory the references would still consume memory themselves but that would
 probably be negligable.

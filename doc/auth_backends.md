@@ -3,7 +3,7 @@
 ## Supported backends
 
 All backends prefixed with `mt` are implementations of the upstream backends.
-They store ban information in `ipban.txt` in the Minetest format.
+They store ban information in `ipban.txt` in the Luanti format.
 
 ### files
 
@@ -28,7 +28,7 @@ for humans or shell scripts.
 
 ### mtsqlite3
 
-This backend is partially compatible with regular Minetest `auth.sqlite` DBs.
+This backend is partially compatible with regular Luanti `auth.sqlite` DBs.
 The proxy is able to run using this backend and the authentication information
 can be converted by [mt-auth-convert](#mt-auth-convert).
 However storing a player's last server is not supported with this backend
@@ -36,7 +36,7 @@ and no conversions involving it will ever output server information.
 
 ### mtpostgresql
 
-This backend provides partial compatibility with regular Minetest PostgreSQL
+This backend provides partial compatibility with regular Luanti PostgreSQL
 databases. The proxy is able to run using this backend and the authentication
 information can be converted by [mt-auth-convert](#mt-auth-convert).
 However storing a player's last server is not supported with this backend
@@ -46,7 +46,7 @@ Postgres connection strings are required to use this backend.
 The proxy uses a configuration value for this
 while the converter gets them from command-line arguments.
 
-## Dealing with existing Minetest databases
+## Dealing with existing Luanti databases
 
 If possible you should always convert your existing database
 to the `files` format. An alternative is to reconfigure the proxy
@@ -83,13 +83,13 @@ The same rules apply regarding symlinks (see [README.md](https://github.com/Himb
 Unused Postgres connection strings should be set to nil,
 though any other value should work as well.
 
-Example (converting Minetest's auth.sqlite to the `files` backend):
+Example (converting Luanti's auth.sqlite to the `files` backend):
 
 ```
 mt-auth-convert mtsqlite3 files nil nil
 ```
 
-Example (converting Minetest's PostgreSQL database to the `files` backend):
+Example (converting Luanti's PostgreSQL database to the `files` backend):
 
 ```
 mt-auth-convert mtpostgresql files 'host=localhost user=mt dbname=mtauth sslmode=disable' nil
