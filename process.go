@@ -946,48 +946,82 @@ func (sc *ServerConn) process(pkt mt.Pkt) {
 			return
 		}
 	case *mt.ToCltModChanSig:
-		reportStatus := func(ch chan bool, status bool) {
-			ch <- status
-			delete(sc.modChanJoinChs[cmd.Channel], ch)
-		}
-
 		switch cmd.Signal {
 		case mt.JoinOK:
 			sc.modChanJoinChMu.Lock()
-			defer sc.modChanJoinChMu.Unlock()
-
+			proxyInitiated := len(sc.modChanJoinChs[cmd.Channel]) > 0
 			for ch := range sc.modChanJoinChs[cmd.Channel] {
-				go reportStatus(ch, true)
+				ch <- true
+				delete(sc.modChanJoinChs[cmd.Channel], ch)
 			}
+			delete(sc.modChanJoinChs, cmd.Channel)
+			sc.modChanJoinChMu.Unlock()
 
+			clt.modChsMu.Lock()
 			if _, ok := clt.modChs[cmd.Channel]; ok {
+				clt.modChsMu.Unlock()
 				return
 			}
 			clt.modChs[cmd.Channel] = struct{}{}
+			clt.modChsMu.Unlock()
+
+			// If this is a response to a proxy-side JoinModChan call,
+			// do not forward it to the client to prevent it from crashing
+			// upon receiving the unexpected packet.
+			if proxyInitiated {
+				return
+			}
 		case mt.JoinFail:
 			sc.modChanJoinChMu.Lock()
-			defer sc.modChanJoinChMu.Unlock()
-
+			proxyInitiated := len(sc.modChanJoinChs[cmd.Channel]) > 0
 			for ch := range sc.modChanJoinChs[cmd.Channel] {
-				go reportStatus(ch, false)
+				ch <- false
+				delete(sc.modChanJoinChs[cmd.Channel], ch)
 			}
+			delete(sc.modChanJoinChs, cmd.Channel)
+			sc.modChanJoinChMu.Unlock()
 
-			fallthrough
+			// If this is a response to a proxy-side JoinModChan call,
+			// do not forward it to the client to prevent it from crashing
+			// upon receiving the unexpected packet.
+			if proxyInitiated {
+				return
+			}
 		case mt.LeaveOK:
 			sc.modChanLeaveChMu.Lock()
-			defer sc.modChanLeaveChMu.Unlock()
-
+			proxyInitiated := len(sc.modChanJoinChs[cmd.Channel]) > 0
 			for ch := range sc.modChanLeaveChs[cmd.Channel] {
-				go reportStatus(ch, true)
+				ch <- true
+				delete(sc.modChanLeaveChs[cmd.Channel], ch)
 			}
+			delete(sc.modChanLeaveChs, cmd.Channel)
+			sc.modChanLeaveChMu.Unlock()
 
+			clt.modChsMu.Lock()
 			delete(clt.modChs, cmd.Channel)
+			clt.modChsMu.Unlock()
+
+			// If this is a response to a proxy-side LeaveModChan call,
+			// do not forward it to the client to prevent it from crashing
+			// upon receiving the unexpected packet.
+			if proxyInitiated {
+				return
+			}
 		case mt.LeaveFail:
 			sc.modChanLeaveChMu.Lock()
-			defer sc.modChanLeaveChMu.Unlock()
-
+			proxyInitiated := len(sc.modChanJoinChs[cmd.Channel]) > 0
 			for ch := range sc.modChanLeaveChs[cmd.Channel] {
-				go reportStatus(ch, false)
+				ch <- false
+				delete(sc.modChanLeaveChs[cmd.Channel], ch)
+			}
+			delete(sc.modChanLeaveChs, cmd.Channel)
+			sc.modChanLeaveChMu.Unlock()
+
+			// If this is a response to a proxy-side LeaveModChan call,
+			// do not forward it to the client to prevent it from crashing
+			// upon receiving the unexpected packet.
+			if proxyInitiated {
+				return
 			}
 		}
 	}
