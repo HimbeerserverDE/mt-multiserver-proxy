@@ -3,6 +3,9 @@
 mt-multiserver-proxy is a reverse proxy designed for linking
 multiple Luanti servers together. It is the successor to multiserver.
 
+Contributions must follow the guidelines in CONTRIBUTING. Most
+notably, submitted code must not be computer-generated.
+
 ## mt
 
 This project was made possible by
